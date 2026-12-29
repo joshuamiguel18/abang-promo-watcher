@@ -1,0 +1,31 @@
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0000-024F, U+2000-206F, U+2122; }
+@font-face { font-family: Archivo; src: url(fonts/archivo-ext.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+20A0-20C0, U+1E00-1EFF; }
+:root {
+  color-scheme: light dark;
+  --ink: #14204A; --soft: #56648C; --paper: #FFFFFF; --wash: #EEF2FB; --line: #D3DBEC;
+  --blue: #2347C5; --on-blue: #FFFFFF; --link: #2347C5; --tag: #FFD23B; --tag-ink: #14204A; --red: #BF1734; --focus: #2347C5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #E8EDFC; --soft: #A3AFD2; --paper: #131B38; --wash: #1D274B; --line: #303C68;
+    --blue: #2C4FCB; --link: #A9BAFF; --red: #FF8C9C; --focus: #FFD23B;
+  }
+}
+* { box-sizing: border-box; }
+/* Chrome gives extension pages its own font and size on body, so set both here. */
+html { background: var(--paper); }
+body { margin: 0; font: 400 14px/1.45 Archivo, system-ui, sans-serif; color: var(--ink); }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.btn { border: 1px solid var(--line); background: var(--paper); border-radius: 6px; padding: 6px 12px; font-weight: 600; }
+.btn:hover { background: var(--wash); }
+.btn.main { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+.btn.main:hover { filter: brightness(1.1); }
+.btn:disabled { opacity: .55; cursor: default; }
+.chip { border: 1px solid var(--line); background: var(--paper); border-radius: 99px; padding: 4px 11px; white-space: nowrap; }
+.chip:hover { background: var(--wash); }
+.chip[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--paper); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.soft { color: var(--soft); }

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Abang settings</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="settings.css">
+<body>
+  <header><div><h1>Abang</h1><p id="hello"></p></div></header>
+  <main>
+    <section>
+      <h2>What you have</h2>
+      <p class="soft">Promos for these come first. This stays in your browser, and Abang never needs card numbers.</p>
+      <h3>Banks and e-wallets</h3><div class="chips" data-group="bank"></div>
+      <h3>Card networks</h3><div class="chips" data-group="network"></div>
+      <h3>Tap to pay</h3><div class="chips" data-group="pay"></div>
+      <h3>Stores and services</h3><div class="chips" data-group="store"></div>
+    </section>
+    <section>
+      <h2>What you want to hear about</h2>
+      <div class="chips" id="kinds"></div>
+    </section>
+    <div id="go" hidden>
+      <button class="btn main" id="begin">Save and run the first check</button>
+      <p class="soft">Takes a few minutes. Visa, BDO and Metrobank open in a background tab for a few seconds each, then close.</p>
+    </div>
+    <section>
+      <h2>Alerts</h2>
+      <label class="line">Check every <select id="every"><option value="1">hour</option><option value="3">3 hours</option><option value="6">6 hours</option><option value="12">12 hours</option><option value="24">day</option></select></label>
+      <label class="line">Notify me about <select id="alerts"><option value="big">big promos I can use</option><option value="all">every promo I can use</option><option value="off">nothing</option></select></label>
+      <p class="line" id="bigline">Big means at least ₱<input id="bigPeso" type="number" min="0" step="50" aria-label="Peso amount"> or <input id="bigPercent" type="number" min="1" max="100" aria-label="Percent">%, or anything with a promo code.</p>
+      <label class="tick"><input type="checkbox" id="remindSaved"> Remind me the day before a saved promo ends</label>
+      <label class="tick"><input type="checkbox" id="quiet"> No notifications from <select id="quietFrom" aria-label="Quiet from"></select> to <select id="quietTo" aria-label="Quiet until"></select></label>
+    </section>
+    <section>
+      <h2>Where Abang looks</h2>
+      <p class="soft">Switch off what you do not need, or add any promo page or RSS feed.</p>
+      <ul id="sources"></ul>
+      <form id="add">
+        <input id="url" type="url" required placeholder="https://www.example.com/promos" aria-label="Address of a promo page or feed">
+        <button class="btn">Add page</button>
+      </form>
+      <p id="addmsg" role="status"></p>
+      <label class="tick"><input type="checkbox" id="openTabs"> Open a background tab for pages that need one, once a day</label>
+    </section>
+    <section>
+      <h2>News searches</h2>
+      <p class="soft">One per line. Abang keeps only results that look like promos. {sale} becomes the nearest sale date, like 1.1 sale.</p>
+      <textarea id="topics" rows="12" spellcheck="false" aria-label="News searches"></textarea>
+      <button class="btn" id="resetTopics">Put back the original list</button>
+    </section>
+    <section>
+      <h2>Skip</h2>
+      <label class="tick"><input type="checkbox" id="skipGambling"> Gambling and betting offers</label>
+      <label class="line block">Anything with these words <input id="skipWords" type="text" placeholder="loan, crypto, condo"></label>
+    </section>
+  </main>
+  <p id="saved" role="status" aria-live="polite"></p>
+  <script type="module" src="settings.js"></script>
+</body>
+</html>
